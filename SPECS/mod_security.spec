@@ -9,8 +9,8 @@
 
 Summary: Security module for the Apache HTTP Server
 Name: mod_security 
-Version: 2.9.2
-Release: 9%{?dist}
+Version: 2.9.6
+Release: 1%{?dist}
 License: ASL 2.0
 URL: http://www.modsecurity.org/
 Group: System Environment/Daemons
@@ -113,7 +113,7 @@ install -m0644 mlogc/mlogc-default.conf %{buildroot}%{_sysconfdir}/mlogc.conf
 
 
 %files
-%doc CHANGES LICENSE README.TXT NOTICE
+%doc CHANGES LICENSE README.* NOTICE
 %{_httpd_moddir}/mod_security2.so
 %config(noreplace) %{_httpd_confdir}/*.conf
 %if "%{_httpd_modconfdir}" != "%{_httpd_confdir}"
@@ -136,6 +136,10 @@ install -m0644 mlogc/mlogc-default.conf %{buildroot}%{_sysconfdir}/mlogc.conf
 %endif
 
 %changelog
+* Thu Dec 08 2022 Luboš Uhliarik <luhliari@redhat.com> - 2.9.6-1
+- new version 2.9.6
+- Resolves: #2143207 - [RFE] upgrade mod_security to 2.9.6
+
 * Sun Nov 15 2020 Lubos Uhliarik <luhliari@redhat.com> - 2.9.2-9
 - Resolves: #1824859 - RFE: Add a feature that can set a mod_security/libcurl
   timeout for retrieving the rules
